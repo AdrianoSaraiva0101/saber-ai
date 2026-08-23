@@ -11,10 +11,16 @@ interface SendMessageResponse {
   };
 }
 
+// Em desenvolvimento local, o Vite faz proxy de "/api" para o backend
+// (veja vite.config.ts). Em produção (ex: Vercel), defina VITE_API_URL
+// com a URL completa do backend hospedado, ex:
+// VITE_API_URL=https://seu-backend.onrender.com/api
+const API_BASE_URL = import.meta.env.VITE_API_URL || "/api";
+
 export async function sendChatMessage(
   payload: SendMessagePayload
 ): Promise<string> {
-  const response = await fetch("/api/chat", {
+  const response = await fetch(`${API_BASE_URL}/chat`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload)
